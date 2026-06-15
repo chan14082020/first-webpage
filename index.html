@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김찬규 | 정보통신과</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #f5f3fa;
+      --card:    #ffffff;
+      --charcoal:#2a2040;
+      --amber:   #7c4dff;
+      --amber2:  #9c6fff;
+      --rose:    #9c4d7a;
+      --muted:   #8878a8;
+      --light:   #e8e4f4;
+      --border:  rgba(124,77,255,0.18);
+      --shadow:  0 2px 12px rgba(42,32,64,0.08), 0 6px 32px rgba(42,32,64,0.05);
+      --shadow-lg: 0 4px 20px rgba(42,32,64,0.11), 0 14px 48px rgba(42,32,64,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--charcoal);
+      font-family: 'Noto Sans KR', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 16px 72px;
+      background-image: radial-gradient(circle, rgba(124,77,255,0.07) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      width: 100%;
+      max-width: 760px;
+      margin-top: 56px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeDown 0.7s ease forwards;
+    }
+
+    .dept-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: rgba(212,146,15,0.09);
+      padding: 7px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(212,146,15,0.22);
+      margin-bottom: 14px;
+    }
+
+    header p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      margin-top: 24px;
+      background: var(--card);
+      border-radius: 20px;
+      border-top: 3px solid var(--amber);
+      padding: 52px 48px 48px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      animation: fadeUp 0.85s ease 0.18s forwards;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 48px;
+      right: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--amber), var(--rose), transparent);
+      opacity: 0.18;
+      border-radius: 0 0 20px 20px;
+    }
+
+    /* ── PROFILE TOP ── */
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-wrap {
+      flex-shrink: 0;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      border: 2.5px solid var(--amber);
+      box-shadow: 0 0 0 6px rgba(212,146,15,0.11), var(--shadow);
+      overflow: hidden;
+      background: #f5eedd;
+      animation: pulse 5s ease-in-out infinite;
+    }
+
+    .avatar-wrap svg { width: 100%; height: 100%; display: block; }
+
+    .profile-info { flex: 1; min-width: 200px; }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(32px, 6vw, 44px);
+      letter-spacing: 6px;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+
+    .rank {
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: var(--amber);
+      text-transform: uppercase;
+      font-family: 'Courier New', monospace;
+      background: rgba(212,146,15,0.08);
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212,146,15,0.18);
+    }
+
+    .rank .sep { color: var(--rose); margin: 0 8px; }
+
+    .divider {
+      margin: 24px 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--amber) 0%, var(--rose) 40%, transparent 100%);
+      opacity: 0.2;
+      border-radius: 1px;
+    }
+
+    .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--charcoal);
+      opacity: 0.72;
+      min-height: 1.75em;
+    }
+
+    .tagline::before { content: '\201C'; color: var(--amber); font-size: 22px; font-style: normal; vertical-align: -4px; margin-right: 3px; }
+    .tagline::after  { content: '\201D'; color: var(--amber); font-size: 22px; font-style: normal; vertical-align: -4px; margin-left: 3px; }
+
+    /* ── INFO GRID ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .info-item {
+      padding: 18px 22px;
+      border: 1px solid var(--light);
+      border-left: 3px solid var(--amber);
+      border-radius: 14px;
+      background: #fdfcfa;
+      transition: border-left-color 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .info-item:hover {
+      border-left-color: var(--rose);
+      background: #fff6f5;
+      transform: translateX(3px);
+      box-shadow: -2px 0 12px rgba(196,95,95,0.10);
+    }
+
+    .info-item.wide { grid-column: 1 / -1; }
+
+    .info-item .label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .info-item .value {
+      font-size: 14px;
+      color: var(--charcoal);
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .info-item .value a {
+      color: var(--amber);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212,146,15,0.22);
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .info-item .value a:hover {
+      color: var(--rose);
+      border-color: rgba(196,95,95,0.3);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      width: 100%;
+      max-width: 760px;
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.45s forwards;
+    }
+
+    footer .f-left {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: 'Courier New', monospace;
+    }
+
+    footer .f-right {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 12.5px;
+      color: rgba(212,146,15,0.55);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(212,146,15,0.11), var(--shadow); }
+      50%       { box-shadow: 0 0 0 9px rgba(212,146,15,0.18), 0 6px 24px rgba(212,146,15,0.15); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 560px) {
+      .card { padding: 36px 24px 32px; border-radius: 16px; }
+      .card::after { left: 24px; right: 24px; }
+      .profile-top { flex-direction: column; align-items: center; text-align: center; }
+      .name { font-size: 30px; letter-spacing: 4px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="dept-badge">정보통신과</div>
+    <p>Where data meets public service — 공직자 소개</p>
+  </header>
+
+  <main class="card">
+
+    <div class="profile-top">
+
+      <div class="avatar-wrap">
+        <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+          <circle cx="64" cy="64" r="64" fill="#f0f0f0"/>
+          <!-- GitHub Mark (official path, scaled/centered) -->
+          <g transform="translate(15, 15) scale(1.0)">
+            <svg viewBox="0 0 98 96" width="98" height="98">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z" fill="#24292f"/>
+            </svg>
+          </g>
+        </svg>
+      </div>
+
+      <div class="profile-info">
+        <div class="name">김 찬 규</div>
+        <div class="rank">지방행정서기<span class="sep">·</span>행정 8급</div>
+        <div class="divider"></div>
+        <div class="tagline" id="tagline"></div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+
+      <div class="info-item wide">
+        <div class="label">주요 업무</div>
+        <div class="value">공공 데이터 분석 &nbsp;·&nbsp; 스마트 행정 기반 구축 &nbsp;·&nbsp; 디지털 정책 기획</div>
+      </div>
+
+      <div class="info-item">
+        <div class="label">소속 부서</div>
+        <div class="value">정보통신과</div>
+      </div>
+
+      <div class="info-item">
+        <div class="label">이메일</div>
+        <div class="value"><a href="mailto:datadriven42@gmail.com">datadriven42@gmail.com</a></div>
+      </div>
+
+      <div class="info-item">
+        <div class="label">전화번호</div>
+        <div class="value"><a href="tel:01047829301">010-4782-9301</a></div>
+      </div>
+
+      <div class="info-item">
+        <div class="label">GitHub</div>
+        <div class="value"><a href="https://github.com/datadriven42" target="_blank" rel="noopener">github.com/datadriven42</a></div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="f-left">Dept. of Information &amp; Communications</div>
+    <div class="f-right">Every dataset tells a story.</div>
+  </footer>
+
+  <script>
+    const text = '숫자 속에 숨은 이야기를 찾아, 더 나은 행정을 만듭니다.';
+    const el = document.getElementById('tagline');
+    let i = 0;
+    function type() {
+      if (i < text.length) { el.textContent += text[i++]; setTimeout(type, i === 1 ? 850 : 52); }
+    }
+    type();
+  </script>
+</body>
+</html>
